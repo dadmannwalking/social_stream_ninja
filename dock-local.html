@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dadmannwalking Dock</title>
+    <style>
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+      }
+    </style>
+    <script id="theme-css" type="text/plain">
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap");
+
+:root {
+  --font-family: "Nunito", "Trebuchet MS", Verdana, sans-serif;
+  --comment-font-size: 16px;
+  --author-font-size: 14px;
+  --message-font-weight: 800;
+  --name-font-weight: 900;
+  --message-line-height: 1.34em;
+  --font-color: #1f243b;
+  --font-color-name: #f8e59c;
+  --highlight-base: transparent;
+  --highlight-base2: transparent;
+  --highlight-compact: transparent;
+  --highlight-compact2: transparent;
+  --bgcolor-bubble: transparent;
+  --bgcolor-bubble-odd: transparent;
+  --member-bgcolor: transparent;
+  --member-bgcolor-odd: transparent;
+  --member-bgcolor-bubble: transparent;
+  --member-bgcolor-bubble-odd: transparent;
+  --donation-bgcolor: transparent;
+  --donation-bgcolor-odd: transparent;
+  --donation-bgcolor-bubble: transparent;
+  --donation-bgcolor-bubble-odd: transparent;
+  --donation-amount: #f8e59c;
+  --text-shadow: none;
+  --text-glow: none;
+  --text-stroke-width: 0px;
+  --profile-pic-border: 0px solid transparent;
+  --platform-default: #cbd3ea;
+  --platform-youtube: #ff0000;
+  --platform-twitch: #914aed;
+  --platform-facebook: #4267b2;
+  --platform-discord: #5865f2;
+  --platform-zoom: #4d8bff;
+  --platform-slack: #7a4ee6;
+  --platform-streamelements: #7a4ee6;
+  --platform-kick: #2ec866;
+  --platform-tiktok: #111111;
+  --platform-whatnot: #ff5c39;
+}
+
+body {
+  background: transparent !important;
+  font-family: var(--font-family);
+  color: #1f243b !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  text-stroke: 0 !important;
+}
+
+#output > div {
+  margin-bottom: 8px !important;
+}
+
+.notcompactmode .highlight-chat {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 9px 14px 10px 10px;
+  border: 1px solid #d9dded;
+  border-left: 5px solid var(--platform-default);
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  color: #1f243b !important;
+}
+
+.notcompactmode .highlight-chat.odd,
+.notcompactmode .highlight-chat.member,
+.notcompactmode .highlight-chat.member.odd,
+.notcompactmode .highlight-chat.dono-highlight,
+.notcompactmode .highlight-chat.dono-highlight.odd,
+.notcompactmode .highlight-chat.special,
+.notcompactmode .highlight-chat.special.odd {
+  background: #ffffff !important;
+}
+
+.highlight-chat[data-source-type="youtube"],
+.highlight-chat[data-source-type="youtubeshorts"] {
+  border-left-color: var(--platform-youtube);
+}
+
+.highlight-chat[data-source-type="twitch"] {
+  border-left-color: var(--platform-twitch);
+}
+
+.highlight-chat[data-source-type="facebook"] {
+  border-left-color: var(--platform-facebook);
+}
+
+.highlight-chat[data-source-type="discord"] {
+  border-left-color: var(--platform-discord);
+}
+
+.highlight-chat[data-source-type="zoom"] {
+  border-left-color: var(--platform-zoom);
+}
+
+.highlight-chat[data-source-type="slack"] {
+  border-left-color: var(--platform-slack);
+}
+
+.highlight-chat[data-source-type="streamelements"] {
+  border-left-color: var(--platform-streamelements);
+}
+
+.highlight-chat[data-source-type="kick"] {
+  border-left-color: var(--platform-kick);
+}
+
+.highlight-chat[data-source-type="tiktok"] {
+  border-left-color: var(--platform-tiktok);
+}
+
+.highlight-chat[data-source-type="whatnot"] {
+  border-left-color: var(--platform-whatnot);
+}
+
+.highlight-chat:hover {
+  box-shadow: none !important;
+}
+
+.hl-source-type,
+.source-name,
+.time-arrived,
+.queueid {
+  display: none !important;
+}
+
+.hl-profile-pic {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px;
+  min-height: 30px;
+  margin: 0 8px 0 0 !important;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(31, 36, 59, 0.16);
+  object-fit: cover;
+}
+
+.hl-name {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100%;
+  margin: 0 !important;
+  color: #f8e59c !important;
+  font-family: var(--font-family);
+  font-size: 14px !important;
+  font-style: normal;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-shadow:
+    -1px -1px 0 #000,
+    -1px 0 0 #000,
+    -1px 1px 0 #000,
+    0 -1px 0 #000,
+    0 1px 0 #000,
+    1px -1px 0 #000,
+    1px 0 0 #000,
+    1px 1px 0 #000 !important;
+}
+
+.hl-profile-pic + .hl-name {
+  width: calc(100% - 38px);
+}
+
+.hl-name,
+.hl-name * {
+  color: #f8e59c !important;
+}
+
+.hl-name .hl-badges {
+  margin-right: 4px;
+}
+
+.hl-name .hl-badge {
+  height: 14px;
+  max-height: 14px;
+  margin: 0 3px 0 0;
+}
+
+.hl-message,
+.hl-message .hl-content,
+.hl-message .hl-content *,
+.donationAmount {
+  color: #1f243b !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  text-stroke: 0 !important;
+}
+
+.hl-message {
+  width: 100%;
+  margin: 4px 0 0 0 !important;
+  padding: 0 !important;
+  font-family: var(--font-family);
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 800 !important;
+  line-height: 1.34;
+}
+
+.hl-profile-pic ~ .hl-message {
+  width: calc(100% - 38px);
+  margin-left: 38px !important;
+}
+
+.bot > .hl-message {
+  font-style: italic;
+}
+
+.hl-message .hl-content img,
+.hl-message .hl-content svg,
+.hl-message img:not(.hl-badge, .icon),
+.hl-message svg:not(.hl-badge, .icon) {
+  height: 22px;
+  max-height: 22px;
+  max-width: 66px;
+  vertical-align: middle;
+}
+
+.highlight-chat[data-event] {
+  min-height: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.highlight-chat[data-event] .hl-profile-pic {
+  display: none !important;
+}
+
+.highlight-chat[data-event] .hl-name {
+  width: 100%;
+  font-size: 12px !important;
+  margin-bottom: 2px !important;
+}
+
+.highlight-chat[data-event] .hl-message {
+  width: calc(100% - 28px);
+  margin: 0 !important;
+  font-size: 15px !important;
+}
+
+.highlight-chat[data-event]::after {
+  content: "\1F389";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.highlight-chat.donation,
+.highlight-chat[data-member="true"] {
+  padding-bottom: 34px;
+}
+
+.donationAmount {
+  display: inline-flex;
+  align-items: center;
+  order: 10;
+  margin: 8px 0 0 0 !important;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: #f8e59c !important;
+  text-shadow:
+    -1px -1px 0 #000,
+    -1px 0 0 #000,
+    -1px 1px 0 #000,
+    0 -1px 0 #000,
+    0 1px 0 #000,
+    1px -1px 0 #000,
+    1px 0 0 #000,
+    1px 1px 0 #000 !important;
+  background: transparent !important;
+  border: 0 !important;
+  filter: none !important;
+}
+
+.hl-profile-pic ~ .donationAmount {
+  margin-left: 38px !important;
+}
+
+.donationAmount::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 244, 178, 0.92), rgba(255, 244, 178, 0) 34%),
+    radial-gradient(circle at 50% 50%, #e7c15a 0%, #c99724 70%, #9b6f10 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(135, 92, 12, 0.35),
+    inset 0 -2px 4px rgba(125, 78, 10, 0.5),
+    0 0 0 1px rgba(0, 0, 0, 0.18);
+  flex: 0 0 auto;
+}
+
+.highlight-chat.donation::after {
+  content: "\1F389";
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.highlight-chat[data-event].donation::after {
+  top: 50%;
+  bottom: auto;
+}
+
+.membership {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  margin: 0;
+  padding: 3px 9px 2px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 9px;
+  background: #cf7536;
+  color: #f8e59c !important;
+  font-family: var(--font-family);
+  font-size: 12px !important;
+  font-style: normal;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow:
+    -1px -1px 0 #000,
+    -1px 0 0 #000,
+    -1px 1px 0 #000,
+    0 -1px 0 #000,
+    0 1px 0 #000,
+    1px -1px 0 #000,
+    1px 0 0 #000,
+    1px 1px 0 #000 !important;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.highlight-chat[data-event] .membership {
+  bottom: 6px;
+}
+    </script>
+  </head>
+  <body>
+    <iframe id="dockFrame" allow="autoplay"></iframe>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search || "");
+        params.delete("css");
+        params.delete("googlefont");
+        params.delete("compact");
+        params.delete("overlaymode");
+        if (!params.has("notime")) {
+          params.set("notime", "1");
+        }
+        if (!params.has("hidesource")) {
+          params.set("hidesource", "1");
+        }
+        var dockUrl = new URL("../dock.html", window.location.href);
+        dockUrl.search = params.toString();
+        var frame = document.getElementById("dockFrame");
+        frame.addEventListener("load", function () {
+          try {
+            var doc = frame.contentDocument || frame.contentWindow.document;
+            if (!doc || doc.getElementById("dadmannwalking-theme")) {
+              return;
+            }
+            var themeStyle = doc.createElement("style");
+            themeStyle.id = "dadmannwalking-theme";
+            themeStyle.textContent = document.getElementById("theme-css").textContent;
+            doc.head.appendChild(themeStyle);
+          } catch (err) {
+            console.error(err);
+          }
+        });
+        frame.src = dockUrl.href;
+      })();
+    </script>
+  </body>
+</html>
