@@ -52,6 +52,17 @@ body {
   text-stroke: 0 !important;
 }
 
+@keyframes dadmannwalking-card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 #output {
   padding: 10px 16px 14px 12px;
   box-sizing: border-box;
@@ -77,6 +88,9 @@ body {
   background: #ffffff !important;
   box-shadow: none !important;
   color: #1f243b !important;
+  transform-origin: 50% 100%;
+  animation: dadmannwalking-card-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform, opacity;
 }
 
 .notcompactmode .highlight-chat.odd,

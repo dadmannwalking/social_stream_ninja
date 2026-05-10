@@ -1,101 +1,41 @@
-# Dadmannwalking SSN Overlay Notes
+# dadmannwalking SSN Overlays
 
-Start with `dock.html` and a CSS override.
+Custom Social Stream Ninja overlay assets for `dadmannwalking`.
 
-Recommended first URL:
+## Dock Theme
+
+Theme file:
 
 ```text
-https://socialstream.ninja/dock.html?session=YOUR_SESSION_ID&css=https://YOUR_HOST/dadmannwalking-dock.css
+dadmannwalking-dock.css
 ```
 
-If you want to test locally in OBS first, paste the contents of `dadmannwalking-dock.css` into the Browser Source custom CSS field instead.
+Live dock URL:
 
-## Live Chat Direction
-
-The live chat should feel like:
-
-- retro game UI
-- warm and approachable
-- chunky and readable
-- outlined instead of glossy
-- accented, not overloaded
-
-## Fonts
-
-Use a rounded, chunky font with strong readability first.
-
-Best fit:
-
-- `Baloo 2`
-- `Fredoka`
-- `Changa One`
-
-If you want a more game-like variant later:
-
-- `Press Start 2P` for labels only, not body text
-
-Reasonable first font stack for `dock.html`:
-
-```css
---font-family: "Baloo 2", "Fredoka", "Trebuchet MS", Verdana, sans-serif;
+```text
+https://socialstream.ninja/dock.html?session=P7qMSgHVWV&css=https://cdn.jsdelivr.net/gh/dadmannwalking/ssn-dadmann_overlays@main/dadmannwalking-dock.css&notime=1&hidesource=1&alignbottom&showtime=20000
 ```
 
-## Message Card Shape
+## What It Does
 
-Use stacked navy cards with warm amber framing.
+- Uses `Nunito` for the dock theme.
+- Applies slim white cards with platform-colored left borders.
+- Uses branded username styling, donation styling, and tag pills.
+- Hides timestamps and source icons in the live dock URL above.
 
-Rules:
+## Updating The CSS
 
-- dark navy message bubbles
-- soft amber/orange border accent
-- cream body text
-- amber display names
-- dark outline shadow for legibility
-- subtle rounded corners, not pill-shaped everywhere
-- reserve stronger glow for donations, memberships, and highlights
+After pushing changes to GitHub, jsDelivr may cache the old file briefly.
 
-## Color Variables
+If needed, add a cache-buster to the dock URL:
 
-Primary palette:
+```text
+&v=2
+```
 
-- `#1e2236` base navy
-- `#252b43` secondary navy
-- `#f0dfa8` cream text
-- `#dc8a35` amber accent
-- `#a84f22` rust accent
-- `#141824` outline shadow
+Or pin the CSS URL to a specific commit instead of `@main`.
 
-## First-Pass SSN Hooks
+## Local Notes
 
-These are the main supported `dock.html` variables worth using first:
-
-- `--font-family`
-- `--comment-font-size`
-- `--author-font-size`
-- `--message-font-weight`
-- `--name-font-weight`
-- `--font-color`
-- `--font-color-name`
-- `--bgcolor-bubble`
-- `--bgcolor-bubble-odd`
-- `--name-bubble-bg`
-- `--name-bubble-text`
-- `--name-bubble-radius`
-- `--name-bubble-padding`
-- `--highlight-base`
-- `--highlight-base2`
-- `--donation-bgcolor`
-- `--donation-bgcolor-bubble`
-- `--member-bgcolor`
-- `--member-bgcolor-bubble`
-- `--donation-amount`
-- `--text-shadow`
-- `--text-stroke-width`
-
-## Next Step
-
-Test `dadmannwalking-dock.css` against real chat and adjust only these three things first:
-
-1. font size
-2. border/glow strength
-3. donation/member intensity
+- Keep overlay work in `ssn-dadmann_overlays/`.
+- Do not modify the parent `social_stream/` project unless explicitly requested.
